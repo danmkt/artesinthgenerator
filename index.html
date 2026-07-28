@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arte Generativa v26</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #111;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    .controls {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 10;
+    }
+    .controls label {
+      font-size: 14px;
+    }
+    .controls input[type="range"] {
+      width: 150px;
+    }
+    .controls button {
+      background-color: #444;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .controls button:hover {
+      background-color: #666;
+    }
+    .controls select {
+      background-color: #444;
+      color: #fff;
+      border: 1px solid #666;
+      padding: 5px;
+      border-radius: 5px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <main></main>
+  
+  <div class="controls">
+    <button id="saveBtn">Salvar Imagem</button>
+    <div>
+      <label for="sensitivitySlider">Sensibilidade</label>
+      <input type="range" id="sensitivitySlider" min="1" max="100" value="70">
+    </div>
+    <div>
+      <label for="paletteSelector">Paleta de Cores</label>
+      <select id="paletteSelector">
+        <option value="cool" selected>Fria</option>
+        <option value="warm">Quente</option>
+        <option value="forest">Floresta</option>
+        <option value="mono">Monocromática</option>
+      </select>
+    </div>
+    <div>
+      <label for="modeSelector">Modo de Visualização</label>
+      <select id="modeSelector">
+        <option value="particles" selected>Partículas</option>
+        <option value="flowfield">Campo de Força</option>
+        <option value="burst">Explosão Central</option>
+      </select>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.dom.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
